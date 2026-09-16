@@ -68,6 +68,7 @@ These parameters apply across `vitae` templates and general R Markdown / Pandoc 
 - **`github`**: GitHub username (e.g., `fortune9`).
 - **`linkedin`**: LinkedIn profile username or slug (e.g., `zhenguo-zhang-418b0220`).
 - **`date`**: Date line shown in the header. Supports inline R expressions such as `"Last updated: 'r format(Sys.Date(), '%B %d, %Y')'"`.
+- **`googlescholar`**: the google scholar id (`3fePqCkAAAAJ`, links to https://scholar.google.com/citations?user=3fePqCkAAAAJ)
 
 ### Document Layout & Formatting Options
 
@@ -75,6 +76,7 @@ These parameters apply across `vitae` templates and general R Markdown / Pandoc 
 - **`fontsize`**: Base font size for the document body (e.g., `10pt`, `11pt`, `12pt`).
 - **`linestretch`**: Line height multiplier for text spacing (e.g., `1` for single spacing).
 - **`geometry`**: Page margins passed to the LaTeX `geometry` package (e.g., `left=0.6in, right=0.6in, top=0.5in, bottom=0.5in`).
+- 
 
 ### Output Format Options (`vitae::crisp`)
 
@@ -95,6 +97,8 @@ The `vitae::crisp` template introduces several fine-grained typography and layou
 - **`classoption`**: Specifies font family and template options for `crisp.cls`. Supported font choices include:
   - `"times"`: Uses Times New Roman font family.
   - `"roboto"`: Uses Roboto font family.
+  - `"staticsocialname"`: if provided, social links shown as static
+    words, such as `GitHub`, instead of `fortune9`.
 
 ---
 

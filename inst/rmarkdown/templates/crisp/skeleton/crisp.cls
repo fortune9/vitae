@@ -48,6 +48,13 @@
 \DeclareOption{roboto}{\def\fontoption{roboto}}
 % Add other font options as needed
 
+% Define a command to control how to show social media names
+% 1. Default value is "false"
+\newcommand{\staticsocialname}{false}
+
+% 2. Change value to "true" if the option is called
+\DeclareOption{staticsocialname}{\renewcommand{\staticsocialname}{true}}
+
 \ProcessOptions\relax
 \LoadClass{article}
 
@@ -564,43 +571,57 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{http://\@homepage}{\faHome\acvHeaderIconSep\@homepage}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+          {\href{http://\@homepage}{\faHome\acvHeaderIconSep Homepage}}%
+          {\href{http://\@homepage}{\faHome\acvHeaderIconSep\@homepage}}%
         }%
       \ifthenelse{\isundefined{\@orcid}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://orcid.org/\@orcid}{\aiOrcidSquare\acvHeaderIconSep\@orcid}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+          {\href{https://orcid.org/\@orcid}{\aiOrcidSquare\acvHeaderIconSep ORCID}}%
+          {\href{https://orcid.org/\@orcid}{\aiOrcidSquare\acvHeaderIconSep\@orcid}}%
         }%
       \ifthenelse{\isundefined{\@publons}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://publons.com/researcher/\@publons}{\aiPublonsSquare\acvHeaderIconSep\@publons}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+          {\href{https://publons.com/researcher/\@publons}{\aiPublonsSquare\acvHeaderIconSep Publons}}%
+          {\href{https://publons.com/researcher/\@publons}{\aiPublonsSquare\acvHeaderIconSep\@publons}}%
         }%
       \ifthenelse{\isundefined{\@googlescholar}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://scholar.google.com/citations?user=\@googlescholar}{\aiGoogleScholarSquare\acvHeaderIconSep\@googlescholar}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+          {\href{https://scholar.google.com/citations?user=\@googlescholar}{\aiGoogleScholarSquare\acvHeaderIconSep GoogleScholar}}%
+          {\href{https://scholar.google.com/citations?user=\@googlescholar}{\aiGoogleScholarSquare\acvHeaderIconSep\@googlescholar}}%
         }%
       \ifthenelse{\isundefined{\@researchgate}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.researchgate.net/profile/\@researchgate}{\aiResearchGateSquare\acvHeaderIconSep\@researchgate}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+          {\href{https://www.researchgate.net/profile/\@researchgate}{\aiResearchGateSquare\acvHeaderIconSep ResearchGate}}%
+          {\href{https://www.researchgate.net/profile/\@researchgate}{\aiResearchGateSquare\acvHeaderIconSep\@researchgate}}%
         }%
       \ifthenelse{\isundefined{\@github}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\faGithubSquare\acvHeaderIconSep\@github}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+          {\href{https://github.com/\@github}{\faGithubSquare\acvHeaderIconSep GitHub}}%
+          {\href{https://github.com/\@github}{\faGithubSquare\acvHeaderIconSep\@github}}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://gitlab.com/\@gitlab}{\faGitlab\acvHeaderIconSep\@gitlab}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+            {\href{https://gitlab.com/\@gitlab}{\faGitlab\acvHeaderIconSep GitLab}}%
+            {\href{https://gitlab.com/\@gitlab}{\faGitlab\acvHeaderIconSep\@gitlab}}%
         }%
       \ifthenelse{\isundefined{\@stackoverflowid}}%
         {}%
@@ -612,13 +633,17 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faLinkedinSquare\acvHeaderIconSep\@linkedin}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+            {\href{https://www.linkedin.com/in/\@linkedin}{\faLinkedinSquare\acvHeaderIconSep LinkedIn}}%
+            {\href{https://www.linkedin.com/in/\@linkedin}{\faLinkedinSquare\acvHeaderIconSep\@linkedin}}%
         }%
       \ifthenelse{\isundefined{\@twitter}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://twitter.com/\@twitter}{\faTwitter\acvHeaderIconSep\@twitter}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+            {\href{https://twitter.com/\@twitter}{\faTwitter\acvHeaderIconSep Twitter}}%
+            {\href{https://twitter.com/\@twitter}{\faTwitter\acvHeaderIconSep\@twitter}}%
         }%
       \ifthenelse{\isundefined{\@skype}}%
         {}%
@@ -630,13 +655,17 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.reddit.com/user/\@reddit}{\faReddit\acvHeaderIconSep\@reddit}%
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+            {\href{https://www.reddit.com/user/\@reddit}{\faReddit\acvHeaderIconSep Reddit}}%
+            {\href{https://www.reddit.com/user/\@reddit}{\faReddit\acvHeaderIconSep\@reddit}}%
         }%
       \ifthenelse{\isundefined{\@xing}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.xing.com/profile/\@xing}{\faXingSquare\acvHeaderIconSep\@xing}
+          \ifthenelse{\equal{\staticsocialname}{true}}%
+            {\href{https://www.xing.com/profile/\@xing}{\faXingSquare\acvHeaderIconSep Xing}}%
+            {\href{https://www.xing.com/profile/\@xing}{\faXingSquare\acvHeaderIconSep\@xing}}%
         }%
       \ifthenelse{\isundefined{\@extrainfo}}%
         {}%
