@@ -1,3 +1,8 @@
+# vitae (development version)
+
+* Added the Crisp YAML option `spacing_after_cventry` to control spacing after all detailed entries (@fortune9).
+* Added the Crisp YAML option `spacing_after_cvitems` to control spacing after detailed entry bullet lists, with a default of `-1mm` (@fortune9).
+
 # vitae 0.6.0
 
 ## New features

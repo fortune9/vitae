@@ -204,11 +204,14 @@ $endfor$
     % check if description is empty, otherwise output nothing
     \ifempty{#5}{}{\\ \multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}}}%
   \end{tabular*}%
-  % adjust this value to change spacing after each entry
-  \ifempty{#5}{\vspace{0.1mm}}{\vspace{-1.8mm}}
+  $if(spacing_after_cventry)$%
+  \vspace{$spacing_after_cventry$}%
+  $else$%
+  \ifempty{#5}{\vspace{0.1mm}}{\vspace{-1.8mm}}%
+  $endif$%
 }
 
-% Modify an environment for cvitems(for cventry) to have less spacing at the end
+% Allow YAML to control spacing after cvitems
 \renewenvironment{cvitems}{%
   \vspace{-4.0mm}
   \begin{justify}
@@ -218,7 +221,11 @@ $endfor$
 }{%
   \end{itemize}
   \end{justify}
-  \vspace{-5pt}
+  $if(spacing_after_cvitems)$%
+  \vspace{$spacing_after_cvitems$}%
+  $else$%
+  \vspace{-1mm}%
+  $endif$%
 }
 
 % Modify the environment cvskill to allow more space after the section title

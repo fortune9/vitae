@@ -47,6 +47,8 @@ output:
 headcolor: "000000"
 spacing_before_section_title: "5pt"
 spacing_after_section_title: "-3pt"
+spacing_after_cventry: "-1mm"
+spacing_after_cvitems: "0pt"
 classoption: "times"
 ---
 ```
@@ -94,6 +96,8 @@ The `vitae::crisp` template introduces several fine-grained typography and layou
 - **`headcolor`**: 6-digit hex color code (without `#`) used for the section title accent color (first 3 characters of each section header). For example, `"000000"` sets it to solid black.
 - **`spacing_before_section_title`**: A LaTeX length specification (e.g., `"5pt"`, `"1mm"`) determining the vertical space inserted before each section title.
 - **`spacing_after_section_title`**: A LaTeX length specification (e.g., `"-3pt"`, `"-1mm"`, `"0.5mm"`) controlling vertical space between a section title and its entries. Negative values tighten the gap.
+- **`spacing_after_cventry`** sets the vertical space after every detailed CV entry. Set a LaTeX length such as `"-1mm"`. If omitted, entries without a description use `0.1mm` and entries with a description use `-1.8mm`.
+- **`spacing_after_cvitems`** sets the vertical space after a detailed entry's bullet list. It accepts a LaTeX length such as `"0pt"` and defaults to `"-1mm"`.
 - **`classoption`**: Specifies font family and template options for `crisp.cls`. Supported font choices include:
   - `"times"`: Uses Times New Roman font family.
   - `"roboto"`: Uses Roboto font family.
